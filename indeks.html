@@ -1,0 +1,136 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #75b1ff, #587bee, #006eff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh) scale(1);}
+    100% {transform: translateY(-10vh) scale(1.5);}
+}
+
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    text-align: center;
+    max-width: 400px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+h1 {
+    color: #041342;
+    margin-bottom: 15px;
+}
+
+#text {
+    font-size: 18px;
+    color: #444;
+    min-height: 80px;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    background: #527ffc;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #4389f3;
+    transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.8);}
+    to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik -->
+<audio id="music" loop>
+  <source src="blue.mp4" type="audio/mp4">
+</audio>
+
+<div class="card">
+    <h1>ðŸ’– this is a surprise ðŸ’–</h1>
+    <div id="text"></div>
+    <button onclick="start()">Klik Sayang ðŸ’•</button>
+</div>
+
+<script>
+const message = "Selamat ulang tahun sayangku,cintaku,gantengkuuu â¤ï¸ Semoga hari ini penuh kebahagiaan, penuh cinta,panjang umurmu, dan penuh tawa. Aku bersyukur bisa kenal sama kamu. Semoga semua impianmu tercapai dan kita selalu bersama di setiap cerita indah. ðŸ’žâœ¨Dan aku berharap kita selalu bersama entah sampai kapanpun ituu.Love youu sayangg.ðŸ’ž";
+
+const music = document.getElementById("music");
+music.addEventListener("error", () => {
+    alert("Audio gagal dimuat. Cek nama file/path dan format audio.");
+});
+let i = 0;
+
+function start() {
+    document.getElementById("text").innerHTML = "";
+    i = 0;
+    music.play().catch((err) => { alert("Audio tidak bisa diputar: " + err.message); });
+    typeWriter();
+}
+
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+/* Generate floating hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "â¤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}, 300);
+</script>
+
+</body>
+</html>
+
+
+
